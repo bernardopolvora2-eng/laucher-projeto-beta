@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
 import urllib.request
-import os
+import os, sys
 
 
 
@@ -32,11 +32,18 @@ janela.configure(bg="black")
 janela.title("Launcher")
 janela.geometry("600x300")
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
-caminho_icone = os.path.join(base_dir, "icone1.png")
+if getattr(sys, "frozen", False):
+    base = os.path.dirname(sys.executable)
+else:
+    base = os.path.dirname(os.path.abspath(__file__))
 
-icone1_png = tk.PhotoImage(file=caminho_icone)
-janela.iconphoto(False, icone1_png)
+caminho_imagem = os.path.join(base, "icone1.png")
+
+caminho_imagem = os.path.join(base, "icone1.png")
+img = tk.PhotoImage(file=caminho_imagem)
+
+janela.iconphoto(False, img)
+    
 
 
 
@@ -53,6 +60,9 @@ tk.mainloop()
 
 
 janela.mainloop()
+
+
+
 
 
 
